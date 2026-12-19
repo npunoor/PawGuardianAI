@@ -1,6 +1,23 @@
 # PawGuardian AI
+## 🚀 Explore PawGuardian AI V3.1
 
-**[Open the live app](https://npunoor.github.io/PawGuardianAI/) · [View the December 2026 budget](https://npunoor.github.io/PawGuardianAI/december-2026.html) · [Explore the training results](./training/)**
+- [🌐 Launch Live Web Application](https://npunoor.github.io/PawGuardianAI/)
+- [📊 December 2026 Financial Dashboard](https://npunoor.github.io/PawGuardianAI/december-2026.html)
+- [🧠 AI Model Training & Results](./training/)
+- [💻 Web Application Source Code](./docs/)
+- [🧪 Testing & Verification](./VERIFICATION.md)
+- [📚 Data Sources & Credits](./SOURCES.md)
+
+### Key Performance Results
+
+- 97.41% Cat–Dog Classification Accuracy
+- 85.34% Top-1 Breed Classification Accuracy
+- 37 Supported Breeds
+- 32,343 Image Records Across Two Experiments
+
+Public demonstration available without registration.
+Individual animal matching requires human confirmation.
+The financial dashboard presents an illustrative budget.
 
 **Version 3.1** · 2026 Global OPC 3.0 Innovation and Entrepreneurship Challenge · Season 2  
 **Kazi Sifat Noor** · Northwestern Polytechnical University · `OPC2026-MX2Y6J9X`
