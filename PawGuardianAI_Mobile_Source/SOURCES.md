@@ -1,0 +1,6 @@
+# Sources and scope
+
+- Parkhi, Vedaldi, Zisserman and Jawahar, Cats and Dogs, CVPR 2012. [Oxford-IIIT Pet](https://www.robots.ox.ac.uk/~vgg/data/pets/) lists [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Image owners retain copyright. The training notebook prepares splits and fine-tunes the classifier. Raw training photos are excluded.
+- [Torchvision MobileNetV3-Small](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.mobilenet_v3_small.html). The training project adapted ImageNet-pretrained weights to 37 breed classes. The browser export folds normalization into convolution weights. Review applicable model, data and dependency terms before redistributing or commercializing. No blanket license for third-party materials is granted here.
+- [Chelsea](https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.chelsea), Stefan van der Walt, CC0, via scikit-image. docs/sample.js contains the same PNG encoded as a data URI so file-mode canvas access works. It is a demonstration image with no assigned breed truth.
+- The entrant provided the project context, local application, Kaggle outputs and training work. Generative AI including ChatGPT and Codex contributed substantially to the code, notebook, browser model conversion, testing and documentation. The browser retrieval method remains experimental.
