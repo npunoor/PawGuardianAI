@@ -1,0 +1,20 @@
+{
+  "dataset": "Oxford-IIIT Pet",
+  "architecture": "mobilenet_v3_small",
+  "classes": 37,
+  "train_images": 3128,
+  "validation_images": 552,
+  "test_images": 3669,
+  "best_epoch": 8,
+  "validation_accuracy": 0.8894927536231884,
+  "test_breed_top1_accuracy": 0.8533660397928591,
+  "test_breed_top3_accuracy": 0.9634777868629054,
+  "test_macro_f1": 0.851694026527436,
+  "test_species_accuracy_from_predicted_breed": 0.9803761242845462,
+  "seed": 42,
+  "head_epochs": 3,
+  "fine_tune_epochs": 5,
+  "elapsed_minutes": 3.05,
+  "torch_version": "2.11.0+cu130",
+  "torchvision_version": "0.26.0+cu130"
+}

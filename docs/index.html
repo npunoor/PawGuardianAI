@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>PawGuardian AI · Field journal</title><link rel="icon" href="paw.png"><link rel="stylesheet" href="style.css">
+<script defer src="model.js"></script><script defer src="network.js"></script><script defer src="sample.js"></script><script defer src="app.js"></script></head>
+<body>
+<header><div><img src="paw.png" alt="">PawGuardian AI</div><nav><button id="find" aria-pressed="true">Photo search</button><button id="list" aria-pressed="false">Registry <span id="count">0</span></button></nav></header>
+<main>
+<p id="alert" role="status"></p>
+<section id="scan">
+<h1>Have we seen this animal?</h1>
+<p>Frame one cat or dog. Compare its face with the photos saved in this browser.</p>
+<div class="workspace">
+<div class="camera">
+<div id="frame"><canvas id="crop" width="672" height="672" aria-label="Face crop. Drag to reposition after zooming"></canvas>
+<video muted playsinline hidden></video><span id="caption">Sample photo</span></div>
+<label id="zoomlabel">Zoom <input type="range" id="zoom" min="1" max="4" step=".01" value="1"> Drag to position</label>
+<div class="row"><button id="open">Open camera</button><button id="choose" class="muted">Choose photo</button><button id="snap" hidden>Take photo</button><button id="close" hidden class="muted">Cancel</button></div>
+<input type="file" accept="image/*" id="upload" hidden>
+<button id="example" class="link">Restore sample photo</button></div>
+<div class="review"><div class="row"><label>Search among<select id="filter"><option value="">All animals</option><option>Cat</option><option>Dog</option></select></label><button id="analyze">Analyze photo</button></div>
+<div id="results" aria-live="polite"></div>
+<div id="initial"><h2>Try a first search</h2><p id="tip"></p><p>Only save a profile when you know the animal. A volunteer makes the final decision.</p></div>
+</div></div></section>
+<section hidden id="registry"><h1>Animal registry</h1><p>Records stay in this browser. Clearing site data removes them.</p><div id="profiles"></div><button id="back">New photo search</button></section>
+<section hidden id="detail"></section>
+<details><summary>Quick guide / 中文指南 / বাংলা নির্দেশিকা</summary>
+<p>Select Analyze photo to try the sample. For a real search, save confirmed profiles for two animals, then choose a different photo of one. Compare markings before confirming. If unsure, choose Leave unresolved. The browser keeps records on this device.</p>
+<p lang="zh-CN">点击 Analyze photo 体验示例。实际测试时，请先用两只不同动物的正脸照片分别建档，选择正确的物种并点击 Save profile。再用其中一只在另一天拍摄的照片进行搜索。点击 Review 对比面部花纹，确认后再记录照护情况。无法确认时选择 Leave unresolved。品种预测分数不代表身份匹配概率。资料仅保存在本设备的当前浏览器中。</p>
+<p lang="bn">নমুনা দেখতে Analyze photo চাপুন। পরীক্ষার জন্য দুটি আলাদা প্রাণীর মুখের ছবি দিয়ে প্রোফাইল তৈরি করুন। সঠিক প্রজাতি বেছে Save profile চাপুন। এবার একটি প্রাণীর অন্য দিনের ছবি দিয়ে খুঁজুন। Review চেপে মুখের দাগ মিলিয়ে দেখুন। নিশ্চিত না হলে Leave unresolved বেছে নিন। জাতের পূর্বাভাস দিয়ে প্রাণীর পরিচয় নিশ্চিত করা যায় না। রেকর্ড শুধু এই ডিভাইসের বর্তমান ব্রাউজারে থাকে।</p></details>
+<footer>Private browser demo &nbsp; / &nbsp; PawGuardian AI &nbsp; / &nbsp; OPC2026-MX2Y6J9X
+<details><summary>Model results and privacy</summary><p>Oxford-IIIT Pet, 3,669 held-out images. The original PyTorch classifier achieved 85.34% top-1 and 96.35% top-3 breed accuracy. Cross-session identity accuracy is unknown. Similar coat patterns and different angles can mislead the ranking. Manual framing is required. The model assumes a cat or dog and can assign a breed to any image.</p>
+<p>The demo runs locally. Only saved crops, features, profile details and care notes persist on this device. Use authorized animal photos and omit addresses, personal details and sensitive locations. Anyone with this browser profile can access the records. Delete test profiles after your demo.</p><p>Sample photo of Chelsea by Stefan van der Walt, CC0 via scikit-image.</p></details></footer>
+</main></body></html>
