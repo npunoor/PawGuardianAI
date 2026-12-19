@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+*.db*
+*.sqlite*
+backup*/
+.env*
+private/
+pilot/
+*.csv.local
+*.log
+.DS_Store
