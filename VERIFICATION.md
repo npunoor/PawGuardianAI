@@ -1,4 +1,10 @@
-# Release checks on 19 December 2026
+# Public demo 3.1
+
+The updated build was exercised in Chromium at 390 and 1280 CSS pixels in hosted and standalone modes. Checks included automatic species scoring, photo picker, simulated camera, sample registration, duplicate crop warning, saved records, a test feeding cost of 12.50 yuan, CSV export and removal of the test profile. The mobile simulation also exercised a delayed model download and retry. Physical device permissions, in-app browsers and real field recognition require separate testing.
+
+The supplied species export matches the original checkpoint digest. Recounting the 3,750 predictions gives 44 cats called dogs and 53 dogs called cats, compared with 259 and 110 for the previous method. All 576 weights and the intercept match the supplied classifier. No instance-level matches or identity metrics were inferred from these results.
+
+## Earlier release checks on 19 December 2026
 
 - The supplied source archive passed ZIP CRC verification. The original database contained zero animal, reference or event rows. The package omits the database, machine-specific virtual environment, old installers, backups, stale logs, generated caches and private submission paperwork.
 - All five original server tests passed in an isolated test database. Their breed success case uses a mock. The actual CPU checkpoint also ran on the CC0 Chelsea sample. Its top breed score was about 0.542 and the original classifier marked it uncertain. Chelsea has no established breed label here.

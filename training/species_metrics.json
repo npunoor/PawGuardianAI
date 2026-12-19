@@ -1,0 +1,40 @@
+{
+  "source": "https://www.kaggle.com/datasets/lizhensheng/cat-dog-all",
+  "license_on_supplied_card": "Unknown",
+  "checkpoint_sha256": "3b5847561be69273a44f363340393c1e2ac617e90ed4c41cb587b0abcb5e95e3",
+  "evaluation": "internal held-out subset of dc/train",
+  "ignored_test_images": 12500,
+  "excluded": {
+    "duplicate_files": 6,
+    "conflicting_hashes": 0
+  },
+  "split_counts": {
+    "train": 17495,
+    "validation": 3749,
+    "test": 3750
+  },
+  "seed": 42,
+  "selected_C": 10.0,
+  "validation": {
+    "C": 10.0,
+    "accuracy": 0.9770605494798613,
+    "macro_f1": 0.9770605086767846
+  },
+  "validation_baseline": {
+    "accuracy": 0.8967724726593759,
+    "macro_f1": 0.8966113467326564
+  },
+  "baseline_top_breed_species": {
+    "accuracy": 0.9016,
+    "macro_f1": 0.9014444065614272
+  },
+  "new_species_classifier": {
+    "accuracy": 0.9741333333333333,
+    "macro_f1": 0.9741331843404751
+  },
+  "torch": "2.11.0+cu130",
+  "torchvision": "0.26.0+cu130",
+  "sklearn": "1.6.1",
+  "scope": "Cat vs dog only. No individual recognition, open-set detection or field accuracy measured.",
+  "accuracy_change_percentage_points": 7.2533
+}
