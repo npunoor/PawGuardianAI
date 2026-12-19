@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-a6kVROH8NIxdI9g5xCtiE1zc5p+EZPuZciDSWGKsbes='; style-src 'sha256-FKMk0k2Xuxay/1PrLhngZNuDi3NxysuOKbMwJdhJkoY='; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-OGp9aWL6t8YD7403O/q4AGqAOUwKPMkUEjqEcuVrlD4='; style-src 'sha256-FKMk0k2Xuxay/1PrLhngZNuDi3NxysuOKbMwJdhJkoY='; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>PawGuardian AI · Field journal</title><link rel="icon" href="paw.png"><style>* {
   box-sizing: border-box;
 }
@@ -359,7 +359,7 @@ form > * {
 <h1>Have we seen this animal?</h1>
 <p>Frame one cat or dog. Compare its face with the photos saved in this browser.</p>
 <div class="loadbar" role="status"><span id="state">Starting…</span><button id="retry" hidden>Retry download</button></div>
-<div class="workspace">
+<details><summary>Load species model</summary><p>Choose species_head.json. Use Remember on this device only in a private browser profile. Other people using this profile can access saved data.</p><input id="localHead" type="file" accept=".json,application/json"><div class="row"><button id="remember" hidden>Remember on this device</button><button id="forget" class="muted" hidden>Remove species model</button></div></details><small id="headState" role="status">Breed model only · v3</small><div class="workspace">
 <div class="camera">
 <div id="frame"><canvas id="crop" width="672" height="672" aria-label="Face crop. Drag to reposition after zooming"></canvas>
 <video muted playsinline hidden></video><span id="caption">Choose a photo or use the camera</span></div>
@@ -379,7 +379,7 @@ form > * {
 <p lang="zh-CN">点击 Analyze photo 体验示例。实际测试时，请先用两只不同动物的正脸照片分别建档，选择正确的物种并点击 Save profile。再用其中一只在另一天拍摄的照片进行搜索。点击 Review 对比面部花纹，确认后再记录照护情况。无法确认时选择 Leave unresolved。品种预测分数不代表身份匹配概率。资料仅保存在本设备的当前浏览器中。</p>
 <p lang="bn">নমুনা দেখতে Analyze photo চাপুন। পরীক্ষার জন্য দুটি আলাদা প্রাণীর মুখের ছবি দিয়ে প্রোফাইল তৈরি করুন। সঠিক প্রজাতি বেছে Save profile চাপুন। এবার একটি প্রাণীর অন্য দিনের ছবি দিয়ে খুঁজুন। Review চেপে মুখের দাগ মিলিয়ে দেখুন। নিশ্চিত না হলে Leave unresolved বেছে নিন। জাতের পূর্বাভাস দিয়ে প্রাণীর পরিচয় নিশ্চিত করা যায় না। রেকর্ড শুধু এই ডিভাইসের বর্তমান ব্রাউজারে থাকে।</p></details>
 <footer>Private browser demo &nbsp; / &nbsp; PawGuardian AI &nbsp; / &nbsp; OPC2026-MX2Y6J9X
-<details><summary>Model results and privacy</summary><p>Oxford-IIIT Pet, 3,669 held-out images. The original PyTorch classifier achieved 85.34% top-1 and 96.35% top-3 breed accuracy. Cross-session identity accuracy is unknown. Similar coat patterns and different angles can mislead the ranking. Manual framing is required. The model assumes a cat or dog and can assign a breed to any image.</p>
+<details><summary>Model results and privacy</summary><p>Oxford-IIIT Pet, 3,669 held-out images. The optional cat/dog classifier scored 97.41% on 3,750 held-out cat_dog_all images using center crops. Its 80% review threshold is provisional. This does not measure identity or mobile accuracy. The original PyTorch classifier achieved 85.34% top-1 and 96.35% top-3 breed accuracy. Cross-session identity accuracy is unknown. Similar coat patterns and different angles can mislead the ranking. Manual framing is required. The model assumes a cat or dog and can assign a breed to any image.</p>
 <p>The demo runs locally. Only saved crops, features, profile details and care notes persist on this device. Use authorized animal photos and omit addresses, personal details and sensitive locations. Anyone with this browser profile can access the records. Delete test profiles after your demo.</p><p>Sample photo of Chelsea by Stefan van der Walt, CC0 via scikit-image.</p></details></footer>
 </main><script>(function(){
 "use strict";
@@ -738,6 +738,61 @@ function enroll(ref) {
   };
   out.append(f);
 }
+let speciesHead = null, activeText = "", modelRequest = 0;
+const headKey="pawguardian-species-v3-a3a0ba9a";
+const headState=$("headState"), remember=$("remember"), remove=$("forget");
+function activeStatus(message) {
+  headState.textContent="Species classifier active · v3"+message;
+  remove.hidden=false;
+}
+async function validateHead(buf,id,stored) {
+  if(buf.byteLength>65536)throw Error();
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",buf)),n=>n.toString(16).padStart(2,"0")).join("");
+  if(id!==modelRequest)return;
+  if(hash!=="a3a0ba9a8944b02d6b8e76bd49c5d67972d4e3c7c4a9d97642859d103f1cad76")throw Error();
+  activeText=new TextDecoder().decode(buf);
+  speciesHead=JSON.parse(activeText);
+  reset();
+  remember.hidden=stored;
+  activeStatus(stored ? " · Saved in this browser" : " · Loaded");
+}
+$("localHead").onchange=async e=>{
+  const f=e.target.files[0]; if(!f)return;
+  const id=++modelRequest;
+  e.target.value="";
+  try {
+    if(f.size>65536)throw Error();
+    await validateHead(await f.arrayBuffer(),id,false);
+  } catch(err) {
+    if(id===modelRequest) headState.textContent="File rejected. Select the original species_head.json. "+(speciesHead?"Previous classifier still active.":"Breed model only.");
+  }
+};
+remember.onclick=()=>{
+  if(!speciesHead)return;
+  try {
+    localStorage.setItem(headKey,activeText);
+    remember.hidden=true;
+    activeStatus(" · Saved in this browser");
+  } catch (e) { activeStatus(" · Storage unavailable. Reload the file next visit."); }
+};
+remove.onclick=()=>{
+  ++modelRequest;
+  let msg="Breed model only · v3";
+  try {localStorage.removeItem(headKey);}catch(e){msg+=" · Could not clear browser storage.";}
+  activeText=""; speciesHead=null;
+  remove.hidden=remember.hidden=true;
+  headState.textContent=msg;
+  reset();
+};
+try {
+  const cached=localStorage.getItem(headKey);
+  if(cached) {
+    headState.textContent="Checking saved classifier…";
+    validateHead(new TextEncoder().encode(cached),0,true).catch(()=>{
+      if(!modelRequest) headState.textContent="Saved model unavailable. Select species_head.json again.";
+    });
+  }
+} catch(e) {headState.textContent="Breed model only · v3 · Storage unavailable";}
 function analyze() {
   if (!source) return notice("Take or choose a photo first. You can also restore the sample.");
   if (!window.Recognizer) return notice("Please wait for the AI model to load.");
@@ -773,6 +828,26 @@ function analyze() {
     return;
   }
   const { breeds, ...ref } = Recognizer.describe(rgb);
+  let suggestions = breeds;
+  if (speciesHead) {
+    const features = ref.features;
+    if (features.length !== 576) throw Error("Wrong feature size");
+    const logit = features.reduce((a,x,i)=>a+x*speciesHead.coefficients[i],speciesHead.intercept);
+    const dog = 1/(1+Math.exp(-logit));
+    const label = dog>0.5 ? "Dog" : "Cat";
+    const score = Math.max(dog,1-dog);
+    const uncertain = score<0.80;
+    out.append(el("h2", "Species check · " + (uncertain?"Uncertain":label)),
+      el("p","Cat "+((1-dog)*100).toFixed(1)+"% · Dog "+(dog*100).toFixed(1)+"%","score"),
+      el("small","Model scores for cats and dogs only. Other subjects can receive high scores. Verify the species yourself."));
+    suggestions = uncertain ? [] : breeds.filter(b=>b.species===label);
+    if (uncertain || breeds[0].species!==label) {
+      suggestions=[];
+      out.append(el("p",uncertain?"Below the 80% review threshold. Try a clearer photo.":"The breed and species models disagree. Verify the animal before saving.","warn"));
+    }
+    if ($("filter").value && $("filter").value!==label && !uncertain)
+      out.append(el("p","Your registry filter differs from the species suggestion. Check Search among.","warn"));
+  }
   ref.photo = small.toDataURL("image/jpeg", 0.85);
   const scope = profiles.filter(
     (p) => !$("filter").value || p.species === $("filter").value,
@@ -884,7 +959,7 @@ function analyze() {
       "Separate model scores across 37 breeds. Mixed breeds and non-animal photos can mislead the model.",
     ),
   );
-  for (const b of breeds) {
+  for (const b of suggestions) {
     const row = el("div", "", "score");
     row.append(
       el("span", b.name + " · " + b.species),
@@ -892,9 +967,9 @@ function analyze() {
     );
     group.append(row);
   }
-  if (breeds[0].score < 0.6)
+  if (suggestions.length && breeds[0].score < 0.6)
     group.append(el("small", "Low top score. Breed uncertain."));
-  out.append(group);
+  if (suggestions.length) out.append(group);
   if (!matches.length) enroll(ref);
   else
     out.append(
